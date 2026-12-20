@@ -1,6 +1,7 @@
 export async function getBotReply(userText) {
   // Загружаем базу ответов из локального JSON-файла через fetch
-  const response = await fetch('./answers.json');
+ const response = await fetch(`./answers.json?v=${Date.now()}`);
+
 
   if (!response.ok) {
     throw new Error('Ошибка загрузки базы ответов');
