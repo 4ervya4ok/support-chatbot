@@ -1,0 +1,129 @@
+:root {
+  --bg-page: #0f172a;
+  --bg-chat: #1e293b;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --bot-msg: #334155;
+  --text: #f8fafc;
+  --font: 'Segoe UI', Arial, sans-serif;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg-page);
+  color: var(--text);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+.chat-box {
+  width: 100%;
+  max-width: 600px;
+  height: 85vh;
+  background: var(--bg-chat);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.chat-header {
+  padding: 16px;
+  background: #162032;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.bot-title { font-weight: bold; display: flex; align-items: center; gap: 8px; }
+
+/* Псевдоэлемент — зелёный кружок "онлайн" */
+.bot-title::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: #22c55e;
+  border-radius: 50%;
+}
+
+#clear-btn {
+  background: transparent;
+  color: #cbd5e1;
+  border: 1px solid #475569;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Псевдокласс при наведении */
+#clear-btn:hover { background: #ef4444; color: #fff; border-color: #ef4444; }
+
+.chat-window {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.msg {
+  max-width: 75%;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.msg.bot { background: var(--bot-msg); align-self: flex-start; }
+.msg.user { background: var(--accent); align-self: flex-end; }
+
+.typing { padding: 6px 16px; font-size: 13px; color: #94a3b8; font-style: italic; }
+.error-box { padding: 8px 16px; background: #7f1d1d; color: #fecaca; font-size: 13px; }
+.hidden { display: none; }
+
+.chat-form {
+  display: flex;
+  gap: 10px;
+  padding: 14px;
+  background: #162032;
+}
+
+#msg-input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: var(--bg-page);
+  color: var(--text);
+  outline: none;
+}
+
+#msg-input:focus { border-color: var(--accent); }
+
+#send-btn {
+  padding: 10px 18px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#send-btn:hover:not(:disabled) { background: var(--accent-hover); }
+#send-btn:disabled, #msg-input:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Адаптив для телефонов */
+@media (max-width: 600px) {
+  body { padding: 0; }
+  .chat-box { height: 100vh; border-radius: 0; }
+}
